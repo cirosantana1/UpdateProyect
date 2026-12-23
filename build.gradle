@@ -1,0 +1,73 @@
+plugins {
+    id 'java'
+    id 'net.serenity-bdd.serenity-gradle-plugin' version '4.0.12'
+}
+
+group = 'com.automation'
+version = '1.0-SNAPSHOT'
+
+ext {
+    serenityVersion = '4.0.12'
+    cucumberVersion = '7.14.0'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // SERENITY BDD
+    implementation "net.serenity-bdd:serenity-core:${serenityVersion}"
+
+    // SCREENPLAY
+    implementation "net.serenity-bdd:serenity-screenplay:${serenityVersion}"
+    implementation "net.serenity-bdd:serenity-screenplay-webdriver:${serenityVersion}"
+
+    // Jackson
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.17.3'
+
+    // CUCUMBER
+    testImplementation "net.serenity-bdd:serenity-cucumber:${serenityVersion}"
+    testImplementation "io.cucumber:cucumber-java:${cucumberVersion}"
+    testImplementation "io.cucumber:cucumber-junit:${cucumberVersion}"
+
+    // JUNIT
+    testImplementation 'junit:junit:4.13.2'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(11)
+    }
+}
+
+dependencyLocking {
+    lockAllConfigurations()
+}
+
+
+test {
+    testLogging {
+        events "failed"
+        exceptionFormat "full"
+        showExceptions true
+        showCauses true
+        showStackTraces true
+    }
+    useJUnit()
+    systemProperty 'file.encoding', 'UTF-8'
+    ['qa.seed', 'qa.instant', 'cucumber.filter.tags', 'environment', 'webdriver.driver', 'headless.mode'].each { key ->
+        if (System.getProperty(key) != null) systemProperty key, System.getProperty(key)
+    }
+    finalizedBy 'aggregate'
+}
+// Fast deterministic tests only; no public application interaction.
+tasks.register('unitTest', Test) {
+    group = 'verification'
+    description = 'Runs deterministic unit tests without a browser.'
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    useJUnit()
+    include '**/*UnitTest.class'
+}
+

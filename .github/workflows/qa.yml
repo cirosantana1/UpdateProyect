@@ -1,0 +1,61 @@
+name: QA automation
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_e2e:
+        description: Run browser scenarios against the public demo application
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Execute deterministic unit tests
+        run: bash gradlew --no-daemon unitTest
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-results
+          path: build/test-results/unitTest/
+          if-no-files-found: warn
+          retention-days: 7
+
+  browser:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_e2e
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    concurrency:
+      group: demoblaze-public-e2e
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Execute browser scenarios
+        run: bash gradlew --no-daemon -Dheadless.mode=true test aggregate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: serenity-results
+          path: |
+            target/site/serenity/
+            build/test-results/test/
+          if-no-files-found: warn
+          retention-days: 7
