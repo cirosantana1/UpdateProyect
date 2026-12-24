@@ -4,7 +4,7 @@ import com.automation.interactions.AlertInteraction;
 import com.automation.models.DataGenerator;
 import com.automation.questions.CartContentsQuestions;
 import com.automation.questions.ProductDetailsQuestions;
-import com.automation.questions.RegistrationAlertTextQuestion;
+import com.automation.questions.AlertTextQuestion;
 import com.automation.questions.ThanksPurchaseQuestions;
 import com.automation.task.AccessCartTask;
 import com.automation.task.AddToCartTask;
@@ -53,7 +53,7 @@ public class PurchaseProductStoreStepDefinitions {
     public void verifyAdded() {
         theActorInTheSpotlight().attemptsTo(AlertInteraction.captureAndAccept());
         theActorInTheSpotlight().should(seeThat("add-to-cart confirmation",
-                RegistrationAlertTextQuestion.registrationAlertTextQuestion(), is("Product added")));
+                AlertTextQuestion.alertTextQuestion(), is("Product added")));
     }
 
     @When("the user accesses the cart")

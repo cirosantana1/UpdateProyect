@@ -2,6 +2,7 @@ package com.automation.task;
 
 import com.automation.models.UserData;
 import com.automation.interactions.EnterSensitiveValue;
+import com.automation.utils.TimeOuts;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
@@ -23,10 +24,10 @@ public class SignUpTask implements Task {
     @Override
     public <T extends Actor> void performAs(T actor) {
         actor.attemptsTo(Click.on(BTN_SIGNUP),
-                WaitUntil.the(USER_NAME_SIGN, isVisible()).forNoMoreThan(15).seconds(),
+                WaitUntil.the(USER_NAME_SIGN, isVisible()).forNoMoreThan(TimeOuts.element()).seconds(),
                 Enter.theValue(user.getUsername()).into(USER_NAME_SIGN),
                 EnterSensitiveValue.into(PASSWORD_SIGN, user.getPassword()),
-                WaitUntil.the(BTN_CONFIRM_SIGNUP, isClickable()).forNoMoreThan(15).seconds(),
+                WaitUntil.the(BTN_CONFIRM_SIGNUP, isClickable()).forNoMoreThan(TimeOuts.element()).seconds(),
                 Click.on(BTN_CONFIRM_SIGNUP));
     }
 

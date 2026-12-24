@@ -1,5 +1,6 @@
 package com.automation.task;
 
+import com.automation.utils.TimeOuts;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Task;
 import net.serenitybdd.screenplay.actions.Click;
@@ -19,7 +20,7 @@ public class ChooseProductTask implements Task {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-        actor.attemptsTo(WaitUntil.the(PRODUCT.of(product), isClickable()).forNoMoreThan(15).seconds(),
+        actor.attemptsTo(WaitUntil.the(PRODUCT.of(product), isClickable()).forNoMoreThan(TimeOuts.element()).seconds(),
                 Scroll.to(PRODUCT.of(product)), Click.on(PRODUCT.of(product)));
     }
 

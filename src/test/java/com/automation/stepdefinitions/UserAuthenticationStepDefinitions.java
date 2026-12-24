@@ -4,7 +4,7 @@ import com.automation.models.UserData;
 import com.automation.interactions.AlertInteraction;
 import com.automation.questions.AuthenticationSuccessfulQuestions;
 import com.automation.questions.HomePageQuestions;
-import com.automation.questions.RegistrationAlertTextQuestion;
+import com.automation.questions.AlertTextQuestion;
 import com.automation.task.LogInTask;
 import com.automation.task.OpenTheApplicationTask;
 import com.automation.task.SignUpTask;
@@ -63,7 +63,7 @@ public class UserAuthenticationStepDefinitions {
         Actor actor = theActorInTheSpotlight();
         actor.attemptsTo(AlertInteraction.captureAndAccept());
         actor.should(seeThat("alert message",
-                RegistrationAlertTextQuestion.registrationAlertTextQuestion(), is(expected)));
+                AlertTextQuestion.alertTextQuestion(), is(expected)));
     }
 
     @Then("the username is displayed in the authenticated header")

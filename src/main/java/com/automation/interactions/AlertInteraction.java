@@ -1,5 +1,6 @@
 package com.automation.interactions;
 
+import com.automation.utils.TimeOuts;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Interaction;
 import net.serenitybdd.screenplay.abilities.BrowseTheWeb;
@@ -14,7 +15,7 @@ public class AlertInteraction implements Interaction {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-        Alert alert = new WebDriverWait(BrowseTheWeb.as(actor).getDriver(), Duration.ofSeconds(15))
+        Alert alert = new WebDriverWait(BrowseTheWeb.as(actor).getDriver(), Duration.ofSeconds(TimeOuts.alert()))
                 .until(ExpectedConditions.alertIsPresent());
         actor.remember(ALERT_TEXT, alert.getText());
         alert.accept();

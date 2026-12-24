@@ -1,5 +1,6 @@
 package com.automation.interactions;
 
+import com.automation.utils.TimeOuts;
 import net.serenitybdd.screenplay.Actor;
 import net.serenitybdd.screenplay.Interaction;
 import net.serenitybdd.screenplay.targets.Target;
@@ -25,7 +26,7 @@ public final class EnterSensitiveValue implements Interaction {
 
     @Override
     public <T extends Actor> void performAs(T actor) {
-        actor.attemptsTo(WaitUntil.the(target, isVisible()).forNoMoreThan(15).seconds());
+        actor.attemptsTo(WaitUntil.the(target, isVisible()).forNoMoreThan(TimeOuts.element()).seconds());
         target.resolveFor(actor).clear();
         target.resolveFor(actor).sendKeys(value);
     }
