@@ -33,6 +33,12 @@ dependencies {
 
     // JUNIT
     testImplementation 'junit:junit:4.13.2'
+
+    constraints {
+        implementation('commons-beanutils:commons-beanutils:1.11.0')
+        implementation('commons-io:commons-io:2.14.0')
+        implementation('org.apache.commons:commons-compress:1.26.0')
+    }
 }
 
 java {

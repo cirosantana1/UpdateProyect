@@ -59,7 +59,19 @@ Serenity reports: target/site/serenity/index.html. Gradle unit results: build/te
 
 ## Dependency maintenance and security
 
-Gradle dependency locking and SHA-256 verification metadata are retained. The original lock graph contains known vulnerable transitive versions. See SECURITY-MAINTENANCE.md for the remaining controlled migration procedure. Do not overwrite lockfiles manually or blindly trust freshly downloaded checksums. Confirm compatibility in a network-enabled environment before accepting updates.
+**Warning:** the original lock graph contains known vulnerable transitive versions, pending a controlled migration.
+
+On Windows, use `gradlew.bat`.
+
+- **Updates:** monthly, and as soon as possible for critical/high issues. Fixed stable versions only.
+- **Vulnerability scan:** `osv-scanner scan source -r .` (installed separately).
+- **Compatibility:** Java 11 (Serenity 4.x requires 17); keep Serenity, Selenium and Cucumber compatible.
+- **Wrapper:** `./gradlew wrapper --gradle-version <version> --gradle-distribution-sha256-sum <sha256>`, run `./gradlew wrapper` again, and verify the [official checksums](https://gradle.org/release-checksums/).
+- **Lockfile:** `./gradlew dependencies --write-locks` (never edit manually).
+- **Checksums:** `./gradlew --write-verification-metadata sha256 help`; verify new entries against an official source.
+- **Exceptions:** record CVE, reason, mitigation, approver and expiry date here.
+- **Validation:** `./gradlew clean test aggregate`; review the report and diffs.
+
 
 ## Verification status
 
